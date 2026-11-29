@@ -53,8 +53,27 @@ with TestClient(app) as http:
     assert lake.status_code==201,lake.text
     lake_id=lake.json()["id"]
     listing=http.get("/api/v1/lakes").json()
-    assert listing["total"]==1,listing
-    assert database.table("lakes").select("id,stations(count)").execute().data[0]["stations"][0]["count"]==0
+    assert listing["total"]==15,listing
+    assert database.table("lakes").select("id,stations(count)").eq("id",lake_id).execute().data[0]["stations"][0]["count"]==0
+    from infrastructure.real_dataset import load_bundle,import_dataset
+    bundle,_,_=load_bundle()
+    real_lake=next(l for l in bundle["lakes"] if l["dataset_name"]=="Villarrica")
+    real_path="/api/v1/lakes/"+real_lake["id"]+"/estimates"
+    assert http.get(real_path).status_code==401
+    estimates=http.get(real_path,headers=headers)
+    assert estimates.status_code==200,estimates.text
+    assert estimates.headers["cache-control"]=="no-store"
+    assert len(estimates.json()["items"])==93
+    assert len(estimates.json()["measurements"])==93
+    assert http.get("/api/v1/lakes/"+str(uuid4())+"/estimates",headers=headers).status_code==404
+    with database.connection() as connection:
+        before=connection.execute("SELECT id,role,status FROM public.users ORDER BY id").fetchall()
+        assert connection.execute("SELECT count(*) AS n FROM public.stations").fetchone()["n"]==39
+        assert connection.execute("SELECT count(*) AS n FROM scientific.backprop_estimates").fetchone()["n"]==162
+        connection.execute("UPDATE public.lakes SET description=%s WHERE id=%s",("Edit retained",real_lake["id"]))
+        assert import_dataset(connection)["already_imported"] is True
+        assert connection.execute("SELECT description FROM public.lakes WHERE id=%s",(real_lake["id"],)).fetchone()["description"]=="Edit retained"
+        assert connection.execute("SELECT id,role,status FROM public.users ORDER BY id").fetchall()==before
     assert http.get("/api/v1/lakes/"+lake_id).json()["geom"]["type"]=="Polygon"
     escaped=http.get("/api/v1/lakes",params={"text":"' OR 1=1 --"}).json()
     assert escaped["total"]==0
@@ -77,7 +96,7 @@ with TestClient(app) as http:
     public=http.get("/openapi.json").json()
     assert public["servers"][0]["url"]=="/"
 with database.connection() as connection:
-    assert connection.execute("SELECT count(*) AS n FROM public.schema_migrations").fetchone()["n"]==4
+    assert connection.execute("SELECT count(*) AS n FROM public.schema_migrations").fetchone()["n"]==5
 try:
     database.table("lakes").insert({"name":"Test Lake","region":"x","geom":polygon}).execute()
 except APIError as exc:
