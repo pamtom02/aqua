@@ -98,3 +98,16 @@ las tablas añadidas; no se deben borrar datos o volúmenes. Eliminar el conjunt
 requiere revisar referencias e identificadores y una operación explícita.
 Quedan pendientes de validación científica el datum, las estaciones fuera del
 borde, la cobertura espacial por lago y una evaluación externa del modelo.
+
+## Evidencia técnica y estado de publicación
+
+El [workflow 46283270627](https://github.com/pamtom02/aqua/actions/runs/46283270627)
+del commit `e32769c7849e83b048aba3ddd319f58d51544910` aprobó 168 pruebas de API,
+incluida PostgreSQL real (migraciones, importación repetida, conservación de
+ediciones y usuarios, lectura autenticada). También pasaron los servicios de
+procesamiento, las tres construcciones de imagen y sus auditorías de dependencias.
+No se incorporaron dependencias nuevas al runtime HTTP.
+
+La rama `deploy/backprop-real-catalog` está publicada con autor y committer
+Pamtom21. Kubero solicita iniciar sesión; la carga del conjunto real y la
+activación del endpoint en producción aún no se han ejecutado ni verificado.
