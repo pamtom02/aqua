@@ -19,6 +19,10 @@
 !satellite/**
 !migrations/
 !migrations/**
+!resources/
+!resources/real-dga-v1/
+!resources/real-dga-v1/catalog.json
+!resources/real-dga-v1/model.json
 **/__pycache__/
 **/*.pyc
 **/.env*

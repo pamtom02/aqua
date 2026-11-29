@@ -9,7 +9,7 @@ from shapely.geometry import shape
 from application.backprop import build_estimates, stable_id
 from domain.backprop import BackpropModel
 
-BUNDLE = Path(__file__).resolve().parents[1] / "data" / "real-dga-v1"
+BUNDLE = Path(__file__).resolve().parents[1] / "resources" / "real-dga-v1"
 IMPORT_ID = stable_id("dataset/dga")
 
 

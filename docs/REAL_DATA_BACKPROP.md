@@ -29,7 +29,7 @@ Tinquilco y Villarrica. Ningún contorno es un rectángulo de ejemplo.
   la licencia del proyecto. Mantener la atribución al mostrar/exportar este dato.
 
 Los SHA-256 de las fuentes, pesos y particiones están en
-`apps/api/data/real-dga-v1/catalog.json`. Cada lago lleva su procedencia y la
+`apps/api/resources/real-dga-v1/catalog.json`. Cada lago lleva su procedencia y la
 descripción pública incluye la atribución. La app muestra esa descripción al
 seleccionar el lago. Cinco estaciones quedan fuera del contorno disponible:
 Caburga `09417006-0`, Colico `09405006-5`, Neltume `10103004-0`, Tinquilco
@@ -52,6 +52,8 @@ cartografía antes de corregir). Las distancias en EPSG:32719 se conservan en
 - **Conversión fuera del servidor HTTP:** `apps/api/tools/build_real_dataset.py`.
   Requiere pyshp 3.1.9 y pyproj 3.7.2; no se añaden al runtime del servidor.
 
+El bundle se incluye en `/app/resources/real-dga-v1`, separado del volumen
+privado `/app/data` para que el montaje persistente no oculte los datos de carga.
 El arranque aplica `005_real_catalog_backprop.sql` y carga el bundle incluido
 en la imagen. Inserta 14 lagos, 39 estaciones, un modelo y 162 estimaciones si
 no existen. Conserva usuarios, permisos, sesiones, archivos y registros EVAL.

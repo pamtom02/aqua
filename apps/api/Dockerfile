@@ -16,7 +16,7 @@ COPY --chown=10001:10001 infrastructure ./infrastructure
 COPY --chown=10001:10001 ingestion ./ingestion
 COPY --chown=10001:10001 satellite ./satellite
 COPY --chown=10001:10001 migrations ./migrations
-COPY --chown=10001:10001 data ./data
+COPY --chown=10001:10001 resources/real-dga-v1 ./resources/real-dga-v1
 RUN mkdir -p /app/data && chown 10001:10001 /app/data
 USER 10001:10001
 EXPOSE 8000
