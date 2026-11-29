@@ -27,6 +27,7 @@ from app.organizations import router as organizations_router
 from app.scenes import router as scenes_router
 from app.stations import router as stations_router
 from app.catalog import router as catalog_router
+from app.backprop import router as backprop_router
 from app.execution_artifacts import router as execution_artifacts_router
 from app.executions import router as execution_router
 from app.ingestion import router as ingestion_router
@@ -85,6 +86,7 @@ app.add_exception_handler(Exception, global_exception_handler)
 
 app.include_router(auth_router)
 app.include_router(mfa_router)
+app.include_router(backprop_router)
 app.include_router(gateway_router)
 app.include_router(organizations_router)
 app.include_router(imports_router)

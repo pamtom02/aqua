@@ -32,6 +32,11 @@ def prepare():
             logger.info("Esperando PostgreSQL (%s/30).", attempt + 1)
             time.sleep(2)
     migrate()
+    from infrastructure.real_dataset import import_dataset
+    with database.connection() as connection:
+        result = import_dataset(connection)
+    logger.info("Catálogo DGA y MLP: %s lagos, %s estaciones, %s estimaciones añadidas; importación previa=%s.",
+                result["lakes"], result["stations"], result["estimates"], result["already_imported"])
     settings.storage_root.mkdir(parents=True, exist_ok=True)
     if settings.bootstrap_admin_email and settings.bootstrap_admin_password:
         from app.auth import create_user
