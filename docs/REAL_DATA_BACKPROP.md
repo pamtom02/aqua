@@ -109,5 +109,31 @@ procesamiento, las tres construcciones de imagen y sus auditorías de dependenci
 No se incorporaron dependencias nuevas al runtime HTTP.
 
 La rama `deploy/backprop-real-catalog` está publicada con autor y committer
-Pamtom21. Kubero solicita iniciar sesión; la carga del conjunto real y la
-activación del endpoint en producción aún no se han ejecutado ni verificado.
+Pamtom21 e integrada mediante avance directo en `main`. La release
+`1e15379da7a9fd6a5c66f50e4510994605fc1ac9` está activa en
+`https://api-aquabloom.inf.uct.cl`; health comprueba esa revisión y PostgreSQL.
+Los workflows de [construcción](https://github.com/pamtom02/aqua/actions/runs/46284306378)
+y [despliegue](https://github.com/pamtom02/aqua/actions/runs/46284511343)
+terminaron correctamente el 29 de noviembre de 2026.
+
+Verificado después de publicar:
+
+- Los 14 contornos entregados por HTTP coinciden exactamente con los GeoJSON
+  preparados; las 39 estaciones mantienen códigos, coordenadas y lago original.
+- PostgreSQL contiene 40 lagos y 117 estaciones: los 26 y 78 anteriores se
+  conservaron sin cambios, incluidos los dos lagos de evaluación inactivos.
+  El catálogo público muestra 38 activos (24 de evaluación y 14 reales).
+- Las 162 estimaciones almacenadas coinciden con la inferencia del artefacto
+  auditado; el servicio devuelve sus mediciones y alcance histórico por lago.
+- Repetir la importación produjo cero inserciones. Consultar estimaciones sin
+  autenticación devuelve 401; el login y MFA existentes no se modificaron.
+  El acceso autenticado está probado en CI, sin crear sesiones ni cuentas nuevas
+  para la comprobación de producción.
+- Antes de actualizar se tomó un snapshot consistente de `lakes` y `stations`,
+  cifrado con una clave nueva exclusiva. Su restauración se comprobó en tablas
+  temporales y después se contrastaron los registros originales con la base
+  publicada. Los directorios privados tienen modo 0700 y los archivos 0600.
+  El respaldo está en `/app/data/backups` y su clave en `/app/data/backup-keys`;
+  no se imprimió ni exportó su contenido. No es un respaldo completo de cuentas,
+  archivos o toda PostgreSQL. Falta una copia externa con custodia separada y
+  acordar retención/RPO/RTO; no se contrató ni activó otro servicio.

@@ -145,11 +145,16 @@ La comprobación exige `API_BASE_URL` por HTTPS y verifica también el SHA de la
 Al disparar manualmente **Deploy to Kubero**, completa `revision` con el SHA completo
 de la release que ya existe en GHCR y está configurada en Kubero. Esto permite
 redesplegar aunque `main` tenga después cambios exclusivos de documentación.
-La release verificada de esta entrega es `a7e17c598ef465ecea06450e66a3eea6208bcd3d`.
+La release original verificada es `a7e17c598ef465ecea06450e66a3eea6208bcd3d`.
+La release vigente del catálogo real y MLP backprop es
+`1e15379da7a9fd6a5c66f50e4510994605fc1ac9`, comprobada el 29-11-2026.
 
 La API está publicada y comprobada. Las variables BOOTSTRAP ya se retiraron después
-de crear la cuenta inicial. Falta completar el token de Actions y la vinculación
-personal del autenticador; consulta `VALIDATION.md` para el estado verificado.
+de crear la cuenta inicial. El autodespliegue de Actions terminó correctamente en
+el workflow `46284511343`; no fue necesario leer ni modificar su token.
+La vinculación personal del autenticador corresponde al propietario y no se
+considera completada por desplegar código. El catálogo real, la importación,
+el respaldo previo y los límites científicos se detallan en `REAL_DATA_BACKPROP.md`.
 
 ## 7. Verificación
 
