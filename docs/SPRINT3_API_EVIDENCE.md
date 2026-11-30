@@ -8,6 +8,8 @@ Las tareas con trabajo web, despliegue, cuentas reales o demostraciÃ³n conserv
 
 ## Evidencia reproducible
 
+CI verificada el 30 de noviembre de 2026 sobre `e51fdab566f57614cc22403f264bc9f629a90e02`: [ejecución aprobada](https://github.com/pamtom02/aqua/actions/runs/46339704022), 228 pruebas API + 23 Satellite + 25 Scientific, construcción y auditoría de las tres imágenes sin vulnerabilidades conocidas reportadas. [PR en borrador #1](https://github.com/pamtom02/aqua/pull/1). No se publicaron imágenes ni se desplegó producción.
+
 - API: suite con PostgreSQL real desechable; flujo con dos organizaciones, revisiones concurrentes, MFA, lÃ­mites, archivos, informes y Dataset sin cambios.
 - Contrato: 66 rutas OpenAPI; comparaciÃ³n contra el contrato previo, ejemplos y respuestas reales comprobados; no es una prueba completa del comportamiento de los clientes.
 - RecuperaciÃ³n: dump en memoria y restauraciÃ³n en otra base con documentos e informes; sesiones y credenciales MFA excluidas; origen conservado.
@@ -94,7 +96,7 @@ Las filas de operaciÃ³n o web necesitan evidencia en su entorno; no se cierran
 | [AQU-405 [S3-70] Revisar permisos de publicaciÃ³n por organizaciÃ³n](https://linear.app/aquabloom/issue/AQU-405/s3-70-revisar-permisos-de-publicacion-por-organizacion) | In Review | API implementada; prueba local | migraciÃ³n 007; library.py (dominio/casos/SQL/HTTP); test_library_domain.py y test_library_postgres.py |
 | [AQU-407 [S3-71] Verificar reporte y resoluciÃ³n de un recurso](https://linear.app/aquabloom/issue/AQU-407/s3-71-verificar-reporte-y-resolucion-de-un-recurso) | In Review | API implementada; prueba local | migraciÃ³n 007; library.py (dominio/casos/SQL/HTTP); test_library_domain.py y test_library_postgres.py |
 | [AQU-408 [S3-72] Verificar el recorrido web de revisiÃ³n](https://linear.app/aquabloom/issue/AQU-408/s3-72-verificar-el-recorrido-web-de-revision) | In Review | Web pendiente de verificaciÃ³n | Contrato/API disponibles; no se modificÃ³ ni se ensayÃ³ la interfaz web en este trabajo. |
-| [AQU-409 [S3-73] Ejecutar la CI del commit candidato](https://linear.app/aquabloom/issue/AQU-409/s3-73-ejecutar-la-ci-del-commit-candidato) | In Review | CI preparada; ejecuciÃ³n pendiente | .github/workflows/server-build.yml; revisar resultado del PR del candidato |
+| [AQU-409 [S3-73] Ejecutar la CI del commit candidato](https://linear.app/aquabloom/issue/AQU-409/s3-73-ejecutar-la-ci-del-commit-candidato) | In Review | CI preparada; ejecuciÃ³n pendiente | .github/workflows/server-build.yml; ejecución 46339704022 sobre e51fdab; pruebas, compilación, escaneo y auditoría aprobados |
 | [AQU-410 [S3-74] Verificar salud y catÃ¡logo tras el despliegue](https://linear.app/aquabloom/issue/AQU-410/s3-74-verificar-salud-y-catalogo-tras-el-despliegue) | In Progress | OperaciÃ³n/demo pendiente | Exige ensayo en staging/hosting o aceptaciÃ³n conjunta; no se declara ejecutado. |
 | [AQU-411 [S3-75] Probar restauraciÃ³n del esquema en un entorno aislado](https://linear.app/aquabloom/issue/AQU-411/s3-75-probar-restauracion-del-esquema-en-un-entorno-aislado) | Backlog | Ensayo local; staging pendiente | migraciones 001â€“007; test_postgres_integration.py; test_library_postgres.py; tools/verify_recovery.py |
 | [AQU-461 [S3-76] Registrar criterios de salida del candidato](https://linear.app/aquabloom/issue/AQU-461/s3-76-registrar-criterios-de-salida-del-candidato) | Backlog | Documentado para API; entrega global parcial | SPRINT3_API.md; esta matriz; contrato; versiÃ³n publicada, evidencia web y demostraciÃ³n global pendientes |
