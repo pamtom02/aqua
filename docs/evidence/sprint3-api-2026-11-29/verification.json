@@ -109,11 +109,19 @@
   "pending": [
     "Deployment and rollback of this candidate in UCT/staging",
     "Real post-deployment health/catalog/two-organization walkthrough",
-    "Copernicus private configuration and acquisition of an actual new scene",
     "Owner activation of MFA and hosting log retention",
     "Encrypted production backups and operational restore",
     "Web/mobile integration, accessibility and final demo",
-    "Legacy S2-105 Dataset candidate/manifest/validation/publication routes remain 501; not implemented by the Sprint 3 library flow"
+    "Legacy S2-105 Dataset candidate/manifest/validation/publication routes remain 501; not implemented by the Sprint 3 library flow",
+    "Enable private Copernicus configuration on UCT worker and verify persisted results through its authenticated HTTP flow"
   ],
-  "linear_mutations": false
+  "linear_mutations": false,
+  "subsequent_provider_verification": {
+    "date": "2026-11-30",
+    "evidence": "docs/evidence/copernicus-live-2026-11-30/verification.json",
+    "status": "real authentication, catalog, bounded download and experimental estimate passed locally",
+    "code_change": "Explicit Process Accept header for raster and metadata",
+    "regression_passed": 21,
+    "latest_ci": "See candidate PR and final delivery manifest; earlier CI record above predates this provider fix"
+  }
 }

@@ -1,8 +1,34 @@
 # Descarga y nuevas estimaciones Sentinel-2
 
-Implementación local del 29 de noviembre de 2026. **No publicada ni activada en
-Kubero por esta entrega.** Las pruebas no utilizaron credenciales ni cuota real
-de Copernicus. La activación y comprobación con el proveedor quedan pendientes.
+Implementación local del 29 de noviembre de 2026; comprobación real del proveedor
+el 30 de noviembre de 2026. **No publicada ni activada en Kubero por esta entrega.**
+Las pruebas iniciales fueron aisladas. La comprobación posterior con credenciales
+privadas aprobó OAuth, catálogo, descarga y generación de una estimación real.
+La activación y el recorrido HTTP del candidato en UCT siguen pendientes.
+
+## Comprobación real del 30 de noviembre
+
+La estación DGA `09422003-3`, Lago Huilipilún, se consultó para noviembre de 2026.
+La escena `S2C_MSIL2A_20261128T143741_N0513_R096_T18HYB_20261128T174610.SAFE`
+corresponde al 28 de noviembre a las 14:53:49.915 UTC. El recorte aprobado conserva
+27 de 27 píxeles válidos y genera 1,498155848986036 µg/L de clorofila-a experimental
+con el modelo `mlp-evaluado-127-v1`, dentro de su intervalo de ajuste.
+Es una predicción satelital; no hay medición contemporánea de terreno ni validación
+externa nueva de su exactitud.
+
+La prueba detectó que Process devuelve solo el TIFF cuando no se negocia la
+respuesta. Se añadió `Accept: application/tar` para obtener también `userdata` y
+mantener la comprobación estricta de escena. La regresión exige esa negociación
+y rechaza un TIFF aislado sin procedencia. Se conserva soporte acotado para TAR
+y multipart sin extraer archivos al sistema.
+
+Evidencia sin credenciales: [verification.json](evidence/copernicus-live-2026-11-30/verification.json).
+Las credenciales están fuera del repositorio y de las entregas, con permisos
+privados. El token solo existe en memoria. La prueba no modifica producción,
+no inserta resultados en la base de UCT ni demuestra el recorrido completo de su worker.
+
+Referencias oficiales: [autenticación](https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Overview/Authentication.html)
+y [negociación de respuestas Process](https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/ApiReference.html).
 
 ## Comportamiento
 

@@ -133,6 +133,13 @@ El despliegue, la reversión en staging, la retención del logging del hosting y
 personal de MFA/Copernicus se mantienen pendientes donde no existe evidencia operativa.
 El estado de UCT descrito antes corresponde a la versión previa, no a este candidato.
 
+El 30 de noviembre se comprobó OAuth y una descarga/estimación Copernicus real
+desde el equipo de pruebas. El archivo de credenciales permanece fuera de Git,
+con ACL limitada al propietario y SYSTEM; los tokens no se guardan. La salida y
+la evidencia pública solo contienen estación, escena, calidad, checksum y resultado.
+La negociación explícita de respuesta Process conserva los metadatos necesarios
+para validar la escena. El indicador del worker no se activó en producción.
+
 - [OWASP: almacenamiento de contraseñas](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
 - [PyOTP: secretos y prevención de replay](https://pyauth.github.io/pyotp/).
 - [Fernet: cifrado autenticado](https://cryptography.io/en/stable/fernet/).

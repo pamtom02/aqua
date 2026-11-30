@@ -1,0 +1,133 @@
+{
+  "date": "2026-11-30",
+  "scope": "One real station and up to three bounded downloads; no production deployment",
+  "station": {
+    "id": "496472d0-357f-5728-bf41-dff485ae3634",
+    "lake_id": "7d97e36a-fd9c-5330-8dd6-3acb4a7d7fad",
+    "code": "09422003-3",
+    "point": {
+      "type": "Point",
+      "coordinates": [
+        -72.16583333,
+        -39.135
+      ]
+    }
+  },
+  "lake_name": "Lago Huilipilún",
+  "period": {
+    "start": "2026-11-01",
+    "end": "2026-11-30"
+  },
+  "provider": "Copernicus Data Space",
+  "attempts": [
+    {
+      "scene_id": "S2C_MSIL2A_20261128T143741_N0513_R096_T18HYB_20261128T174610.SAFE",
+      "acquired_at": "2026-11-28T14:53:49.915000+00:00",
+      "cloud_cover": 4.03
+    }
+  ],
+  "production_changed": false,
+  "secrets_included": false,
+  "catalog_search": "passed",
+  "scenes_found": 3,
+  "initial_probe": {
+    "error_code": "invalid_provider_response",
+    "responses": [
+      {
+        "endpoint": "/auth/realms/CDSE/protocol/openid-connect/token",
+        "status": 200
+      },
+      {
+        "endpoint": "/catalog/v1/search",
+        "status": 200
+      },
+      {
+        "endpoint": "/process/v1",
+        "status": 200
+      }
+    ],
+    "downloaded_bytes": 88908
+  },
+  "responses": [
+    {
+      "endpoint": "/auth/realms/CDSE/protocol/openid-connect/token",
+      "status": 200
+    },
+    {
+      "endpoint": "/process/v1",
+      "status": 200
+    }
+  ],
+  "download": "passed",
+  "quality": {
+    "accepted": true,
+    "reasons": [],
+    "valid_pixels": 27,
+    "total_pixels": 27,
+    "valid_fraction": 1.0,
+    "radius_m": 60,
+    "interior_buffer_m": 60,
+    "resolution_m": 20,
+    "processing_version": "cdse-water-60m-v1",
+    "negative_reflectance_count": 0
+  },
+  "raster_sha256": "e0bb5eec35f51e67093ffe991e3a01f575f90faefc0777feda768aefbb604c4f",
+  "raster_bytes": 32094,
+  "prediction": {
+    "id": "d471e625-1849-58b7-b6b0-c474bfc2c5a6",
+    "lake_id": "7d97e36a-fd9c-5330-8dd6-3acb4a7d7fad",
+    "station_id": "496472d0-357f-5728-bf41-dff485ae3634",
+    "point_id": "09422003-3",
+    "longitude": -72.16583333,
+    "latitude": -39.135,
+    "value": 1.498155848986036,
+    "unit": "µg/L",
+    "variable": "chlorophyll-a",
+    "observed_at": "2026-11-28T14:53:49.915000Z",
+    "status": "experimental",
+    "scene_id": "S2C_MSIL2A_20261128T143741_N0513_R096_T18HYB_20261128T174610.SAFE",
+    "model_id": "ed30730a-d7f0-58e2-801c-eab1af6f51de",
+    "model_version": "mlp-evaluado-127-v1",
+    "warnings": [
+      "MLP experimental: no acredita toxicidad, agua segura ni pronóstico futuro.",
+      "Nueva extracción satelital; sin medición de terreno contemporánea.",
+      "Reflectancia BOA L2A; sin corrección atmosférica acuática específica.",
+      "Dispersión entre redes, no intervalo de confianza.",
+      "Coordenadas de estación: datum no declarado; WGS84 presunto.",
+      "Filtros SCL de agua y costa pueden excluir floraciones intensas."
+    ],
+    "source": "satellite_acquisition",
+    "processing_version": "cdse-water-60m-v1",
+    "quality": {
+      "accepted": true,
+      "reasons": [],
+      "valid_pixels": 27,
+      "total_pixels": 27,
+      "valid_fraction": 1.0,
+      "radius_m": 60,
+      "interior_buffer_m": 60,
+      "resolution_m": 20,
+      "processing_version": "cdse-water-60m-v1",
+      "negative_reflectance_count": 0
+    },
+    "raster_sha256": "e0bb5eec35f51e67093ffe991e3a01f575f90faefc0777feda768aefbb604c4f",
+    "dispersion_between_networks": 0.0005307617739178283,
+    "outside_training_range": false
+  },
+  "estimate_generation": "passed",
+  "successful_probe_downloaded_bytes": 36391,
+  "diagnostic_probe": {
+    "process_calls": 1,
+    "response_content_type": "image/tiff",
+    "response_bytes": 32094,
+    "result": "Confirmed that the default response omits required userdata; no estimate generated from this response"
+  },
+  "total_process_calls": 3,
+  "fix": "Explicit Accept application/tar on Process only; scene verification remains mandatory",
+  "local_regression": {
+    "command": "pytest -q tests/test_satellite_acquisition.py",
+    "passed": 21
+  },
+  "persisted_in_production_database": false,
+  "worker_enabled_in_production": false
+}

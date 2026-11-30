@@ -166,10 +166,14 @@ class CopernicusProvider:
     def close(self):
         self.http.close()
 
-    def _request(self, url, *, json_body=None, form=None, authenticated=True):
+    def _request(
+        self, url, *, json_body=None, form=None, authenticated=True, accept=None
+    ):
         if time.monotonic() >= self.deadline:
             raise AcquisitionError("job_time_limit")
         headers = {"Authorization": "Bearer " + self._token()} if authenticated else {}
+        if accept is not None:
+            headers["Accept"] = accept
         try:
             with self.http.stream(
                 "POST", url, json=json_body, data=form, headers=headers
@@ -286,7 +290,11 @@ class CopernicusProvider:
 
     def acquire(self, station, scene):
         request = process_request(station, scene)
-        raw, content_type = self._request(BASE + "/process/v1", json_body=request)
+        # Process defaults to the first output (TIFF), even with userdata in the
+        # request. Negotiate the archive explicitly to retain scene provenance.
+        raw, content_type = self._request(
+            BASE + "/process/v1", json_body=request, accept="application/tar"
+        )
         raster_bytes, metadata = unpack_response(raw, content_type)
         if raster_bytes[:4] not in {b"II*\x00", b"MM\x00*"}:
             raise AcquisitionError("invalid_raster")

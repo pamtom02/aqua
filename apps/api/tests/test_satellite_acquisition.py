@@ -188,6 +188,7 @@ def test_catalog_download_scene_check_and_cached_token():
                 },
             )
         body = json.loads(request.content)
+        assert request.headers["accept"] == "application/tar"
         assert body["input"]["data"][0]["processing"]["harmonizeValues"] is False
         assert 'mosaicking:"TILE"' in body["evalscript"]
         return httpx.Response(
@@ -203,6 +204,24 @@ def test_catalog_download_scene_check_and_cached_token():
     assert seen.count(TOKEN_URL) == 1
     assert "test-provider-secret" not in json.dumps(actual["provenance"])
     provider.close()
+
+
+def test_raster_without_scene_metadata_cannot_produce_an_estimate():
+    def handler(request):
+        if str(request.url) == TOKEN_URL:
+            return httpx.Response(
+                200, json={"access_token": "test-token-" * 3, "expires_in": 300}
+            )
+        return httpx.Response(
+            200, content=raster_bytes(), headers={"content-type": "image/tiff"}
+        )
+
+    provider = provider_with(handler)
+    try:
+        with pytest.raises(AcquisitionError, match="invalid_provider_response"):
+            provider.acquire(STATION, SCENE)
+    finally:
+        provider.close()
 
 
 @pytest.mark.parametrize("status", [302, 401, 403, 429, 503])

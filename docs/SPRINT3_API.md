@@ -112,7 +112,7 @@ Los registros del contenedor necesitan acceso restringido y retención configura
 
 Configuración nueva sin secretos: `LIBRARY_ENABLED=true`, `GATEWAY_TIMEOUT_SECONDS=5`, `PUBLIC_API_ORIGIN=https://api-aquabloom.inf.uct.cl`.
 `APP_REVISION` admite solo SHA completo o valor desconocido. Los secretos de servicio, PostgreSQL, JWT, MFA y Copernicus se configuran de manera privada.
-La adquisición sigue apagada sin configuración: no se ha consumido una cuenta Copernicus ni generado un nuevo resultado con una escena real en UCT.
+La adquisición sigue apagada en la configuración privada preparada para pruebas. Se comprobó localmente una descarga y estimación real con Copernicus el 30 de noviembre; su activación y generación de resultados en UCT siguen pendientes.
 
 ## Validación, despliegue y recuperación
 
