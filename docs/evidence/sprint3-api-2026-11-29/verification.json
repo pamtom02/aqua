@@ -87,8 +87,24 @@
     "sha256": "ccfb56286aa6215486e939c5087b5826a3af6acc28f7f9842c26aaff34b330f2"
   },
   "ci": {
-    "status_at_local_record_creation": "not_yet_executed",
-    "release_result_location": "delivery/manifest.json inside final ZIP and linked candidate PR"
+    "status": "success",
+    "verified_date": "2026-11-30",
+    "source_commit": "e51fdab566f57614cc22403f264bc9f629a90e02",
+    "run_id": 46339704022,
+    "url": "https://github.com/pamtom02/aqua/actions/runs/46339704022",
+    "pull_request": "https://github.com/pamtom02/aqua/pull/1",
+    "api_passed": 228,
+    "satellite_passed": 23,
+    "scientific_passed": 25,
+    "built_images": [
+      "api",
+      "satellite",
+      "scientific"
+    ],
+    "installed_image_dependency_audit": "No known vulnerabilities found for all three images",
+    "image_publication": false,
+    "production_deployment": false,
+    "release_head_and_latest_run": "delivery/manifest.json in final ZIP"
   },
   "pending": [
     "Deployment and rollback of this candidate in UCT/staging",
