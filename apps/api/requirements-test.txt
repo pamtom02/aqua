@@ -1,0 +1,4 @@
+# Test tooling only; never copied into the production image.
+pytest==9.2.0
+httpx2==2.16.2
+jsonschema==4.26.0

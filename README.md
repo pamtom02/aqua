@@ -10,6 +10,7 @@ Backend FastAPI de AquaBloom Sur adaptado a PostgreSQL estándar, autenticación
 | satellite | ghcr.io/pamtom02/aqua-satellite:latest | 8000 | Servicio satelital y cola Redis |
 | scientific | ghcr.io/pamtom02/aqua-scientific:latest | 8003 | Servicio científico |
 | satellite-worker | misma imagen Satellite | sin HTTP | python -m app.worker |
+| satellite-estimation-worker | misma imagen API | sin HTTP | python -m app.satellite_worker; perfil optativo, descarga y estimación nuevas |
 | training-worker | misma imagen Scientific | sin HTTP | python -m app.training_worker |
 
 Las carpetas `client/` y `server/` contienen la demo original de tareas y quedan como referencia. El frontend de esa demo no consume esta API. El cliente de AquaBloom debe usar los endpoints de autenticación propios descritos abajo.
@@ -17,6 +18,11 @@ Las carpetas `client/` y `server/` contienen la demo original de tareas y quedan
 ## Despliegue
 
 Sigue [docs/KUBERO.md](docs/KUBERO.md). El pipeline configurado es **facu**, fase **production**.
+
+La [adquisición Sentinel-2](docs/SATELLITE_ACQUISITION.md) añade solicitud desde
+el móvil, descarga de recortes y estimaciones nuevas. Está preparada localmente,
+deshabilitada por defecto y requiere activar el worker con credenciales privadas
+de Copernicus y una conexión PostgreSQL con permisos mínimos.
 
 Al subir cambios a main, GitHub Actions:
 1. Ejecuta los contratos y una prueba integral contra PostgreSQL 17.
@@ -52,10 +58,15 @@ Esta versión prepara una base nueva. Migrar cuentas, datos o archivos existente
 
 ## Desarrollo y pruebas
 
+La API incorpora la biblioteca de Sprint 3 (borradores, versiones, revisión, publicación y moderación)
+e informes piloto persistentes con descarga Markdown y referencias autorizadas.
+Consulta [la guía de API](docs/SPRINT3_API.md) y [la matriz de evidencias](docs/SPRINT3_API_EVIDENCE.md)
+para contratos, permisos, pruebas y verificaciones de publicación pendientes.
+
 Desde apps/api:
 ```sh
 python -m pip install --require-hashes -r requirements.lock
-python -m pip install pytest==9.2.0 httpx2==2.16.2
+python -m pip install --require-hashes -r requirements-test.lock
 python -m pytest -q
 ```
 

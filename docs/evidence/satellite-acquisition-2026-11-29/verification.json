@@ -1,0 +1,53 @@
+{
+  "review_date": "2026-11-29",
+  "backend": {
+    "full_suite_passed": 188,
+    "final_focused_regressions_passed": 32,
+    "postgresql": "17.12",
+    "postgresql_disposable": true,
+    "postgresql_tests": [
+      "idempotency",
+      "concurrent claims",
+      "lease recovery and fencing",
+      "atomic rollback",
+      "least privilege worker",
+      "quotas",
+      "legacy API compatibility"
+    ],
+    "runtime_dependencies_added": false,
+    "pip_check": "passed"
+  },
+  "mobile": {
+    "full_check": "passed",
+    "jest_suites": 59,
+    "jest_tests": 391,
+    "sqlite_tests": 32,
+    "permission_tests": 2,
+    "architecture_tests": 5,
+    "final_focused_regressions_passed": 9,
+    "final_typecheck": "passed",
+    "android_export": "passed",
+    "apk_built": false,
+    "apk_installed": false,
+    "bundle_sha256": "adab197acaaf63d2989dbada30cd6ce9e8274b38fca27cd6e61a7e4fad846a89"
+  },
+  "scientific_reference": {
+    "reference_rasters_checked": 162,
+    "quality_and_pixel_counts_match": true,
+    "max_band_median_difference": 0
+  },
+  "production_changed": false,
+  "copernicus_real_download_verified": false,
+  "copernicus_credentials_configured": false,
+  "deployment_pending": true,
+  "private_credential_scan": {
+    "checked_files": 69,
+    "matches": 0,
+    "scope": "modified sources, new files and Android export; known private AquaBloom values"
+  },
+  "test_environment": {
+    "postgresql_stopped": true,
+    "temporary_cleanup": "blocked_by_automatic_approval_policy",
+    "temporary_directory_access": "owner and SYSTEM only"
+  }
+}

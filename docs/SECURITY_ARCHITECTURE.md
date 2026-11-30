@@ -1,5 +1,14 @@
 # Seguridad y arquitectura de AquaBloom
 
+## Adición local: adquisición satelital, 29 de noviembre
+
+Se implementaron descarga CDSE, control de calidad, inferencia del modelo existente,
+cola PostgreSQL y consulta autenticada. Arquitectura, cuotas, expiración, límites,
+recuperación y activación están en [SATELLITE_ACQUISITION.md](SATELLITE_ACQUISITION.md).
+No se añadieron dependencias de ejecución, credenciales ni permisos de cuentas.
+Esta entrega no publica en Kubero ni acredita una descarga real del proveedor;
+se prueba con respuestas controladas y una base PostgreSQL desechable.
+
 Actualizado: 27 de noviembre de 2026. Este registro distingue código probado de
 infraestructura desplegada; no contiene credenciales ni evidencia de usuarios reales.
 
@@ -106,6 +115,23 @@ No se importaron cuentas, datos ni archivos de Supabase. Requeriría un procedim
 de exportación, revisión y migración independiente.
 
 ## Referencias revisadas
+
+### Candidato de Sprint 3 — 29 de noviembre de 2026
+
+La [guía de API](SPRINT3_API.md) documenta las nuevas reglas de biblioteca e informes:
+autorización por organización y propietario, bloqueo de autoaprobación, revisiones optimistas,
+publicaciones inmutables, archivos UTF-8 de hasta 1 MiB con checksum y cuotas persistentes.
+Las operaciones sensibles exigen MFA y sesión reciente en producción. Los informes resuelven
+la evidencia en servidor, preservan sus referencias y escapan contenido al exportar.
+La biblioteca no altera Dataset. La auditoría nueva evita contenido y depura registros de más
+de 90 días al escribir. El Gateway limita tiempo y respuesta; los eventos y errores públicos
+usan correlación y excluyen trazas, secretos y consultas de la URL.
+
+Se ensayó recuperación en PostgreSQL desechable conservando bytes y referencias, con sesiones
+y credenciales MFA excluidas. Esta prueba no activa respaldos cifrados de producción.
+El despliegue, la reversión en staging, la retención del logging del hosting y la activación
+personal de MFA/Copernicus se mantienen pendientes donde no existe evidencia operativa.
+El estado de UCT descrito antes corresponde a la versión previa, no a este candidato.
 
 - [OWASP: almacenamiento de contraseñas](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
 - [PyOTP: secretos y prevención de replay](https://pyauth.github.io/pyotp/).

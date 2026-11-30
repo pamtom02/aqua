@@ -59,7 +59,7 @@ def create_observation(payload: SpectralObservationCreate, _token: dict = Depend
             raise HTTPException(status_code=500, detail="No se devolvieron datos.")
         return response.data[0]
     except Exception as exc:
-        raise HTTPException(status_code=400, detail=f"Error al guardar: {exc}") from exc
+        raise HTTPException(status_code=400,detail='No se pudo guardar la observación espectral.') from exc
 
 @router.get("", response_model=list[SpectralObservationResponse], status_code=status.HTTP_200_OK)
 def get_observations(

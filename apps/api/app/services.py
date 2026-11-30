@@ -224,4 +224,5 @@ def log_audit_event(
             }
         ).execute()
     except Exception as e:  # noqa: BLE001
-        print(f"Alerta: Fallo silencioso en auditoría: {e}")
+        import logging
+        logging.getLogger(__name__).warning('No se pudo registrar el evento de auditoría.')
