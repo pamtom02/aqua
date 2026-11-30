@@ -102,7 +102,7 @@ El Gateway tiene un plazo total configurable de 0,1 a 15 segundos (`GATEWAY_TIME
 2 MiB máximos de respuesta, sin redirecciones ni respuestas comprimidas. No reenvía cookies de las dependencias.
 Los fallos de red/proveedor producen errores controlados 502/504 sin trazas internas.
 `GET /api/v1/gateway/health` autentica y consulta Core, Satellite y Scientific en paralelo; incluye worker cuando está habilitado y el SHA de imagen.
-`/health` y `/health/ready` mantienen su función anterior.
+`/health/live` y `/api/v1/health` mantienen su función anterior.
 
 Cada petición recibe `X-Correlation-ID` UUID; solo se acepta un UUID válido del cliente.
 La salida de eventos contiene ruta de plantilla, método, estado y duración; no URL completa, consultas, cabeceras, documentos o trazas.
@@ -140,7 +140,7 @@ El dump de prueba permanece en memoria, no elimina ninguna base ni modifica el o
 La migración 007 agrega tablas e índices sin modificar las versiones oficiales de Dataset.
 La 006 incorpora la cola satelital. El arranque usa el mecanismo previo de migraciones con checksum y bloqueo; no modificar migraciones ya aplicadas.
 Antes de publicar: copia consistente cifrada, espacio suficiente, roles mínimos, origen HTTPS, secretos y compatibilidad de la imagen anterior.
-Probar primero sobre una copia aislada y comprobar `/health/ready`, revisión, catálogo, login/MFA, biblioteca e informes con dos organizaciones.
+Probar primero sobre una copia aislada y comprobar `/api/v1/health`, revisión, catálogo, login/MFA, biblioteca e informes con dos organizaciones.
 Conservar el digest anterior y volver a esa imagen ante fallo, dejando las tablas aditivas si es compatible; no borrar datos con SQL inverso improvisado.
 El rollback y el recorrido real posterior al despliegue de este candidato siguen pendientes en staging/UCT.
 La CI del PR ejecuta API, Satellite y Scientific, construye y audita los tres contenedores; solo `main` publica imágenes.
