@@ -1,7 +1,7 @@
 # Local equivalent of the Kubero deployment, using PostgreSQL without PostGIS.
 services:
   postgres:
-    image: postgres:17.6
+    image: postgres:17.12
     environment:
       POSTGRES_USER: aquabloom
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
@@ -29,6 +29,10 @@ services:
       STORAGE_ROOT: /app/data
       SATELLITE_SERVICE_URL: http://satellite:8000
       SCIENTIFIC_SERVICE_URL: http://scientific:8003
+      SATELLITE_ACQUISITION_ENABLED: ${SATELLITE_ACQUISITION_ENABLED:-false}
+      LIBRARY_ENABLED: ${LIBRARY_ENABLED:-true}
+      GATEWAY_TIMEOUT_SECONDS: ${GATEWAY_TIMEOUT_SECONDS:-5}
+      PUBLIC_API_ORIGIN: ${PUBLIC_API_ORIGIN:-https://api-aquabloom.inf.uct.cl}
     ports: ["8000:8000"]
     volumes:
       - api-files:/app/data
@@ -70,6 +74,24 @@ services:
       DATABASE_URL: postgresql://aquabloom:${POSTGRES_PASSWORD}@postgres:5432/aquabloom
       CORE_API_URL: http://api:8000
       INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN}
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+
+  # Same locked runtime as API: rasterio, validated MLP and PostgreSQL adapters.
+  # Start explicitly only after configuring a dedicated private CDSE OAuth client.
+  satellite-estimation-worker:
+    profiles: [satellite-acquisition]
+    build: ./apps/api
+    command: python -m app.satellite_worker
+    environment:
+      ENVIRONMENT: production
+      DATABASE_URL: ${SATELLITE_WORKER_DATABASE_URL:-}
+      SATELLITE_ACQUISITION_ENABLED: ${SATELLITE_ACQUISITION_ENABLED:-false}
+      COPERNICUS_CLIENT_ID: ${COPERNICUS_CLIENT_ID:-}
+      COPERNICUS_CLIENT_SECRET: ${COPERNICUS_CLIENT_SECRET:-}
     depends_on:
       api:
         condition: service_healthy

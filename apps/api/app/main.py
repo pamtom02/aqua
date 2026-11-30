@@ -28,6 +28,11 @@ from app.scenes import router as scenes_router
 from app.stations import router as stations_router
 from app.catalog import router as catalog_router
 from app.backprop import router as backprop_router
+from app.satellite_acquisition import router as satellite_acquisition_router
+from app.library import router as library_router
+from app.pilot_reports import router as pilot_reports_router
+from app.readiness import router as readiness_router
+from domain.library import LibraryError
 from app.execution_artifacts import router as execution_artifacts_router
 from app.executions import router as execution_router
 from app.ingestion import router as ingestion_router
@@ -54,39 +59,100 @@ app = FastAPI(
 COMMON_RESPONSES = {
     404: {
         "description": "Not Found",
-        "content": {"application/json": {"example": {"error": "Not Found", "message": "Recurso no encontrado"}}}
+        "content": {
+            "application/json": {
+                "example": {"error": "Not Found", "message": "Recurso no encontrado"}
+            }
+        },
     },
     422: {
         "description": "Validation Error",
-        "content": {"application/json": {"example": {"error": "Validation Error", "message": "Parámetros inválidos", "details": []}}}
+        "content": {
+            "application/json": {
+                "example": {
+                    "error": "Validation Error",
+                    "message": "Parámetros inválidos",
+                    "details": [],
+                }
+            }
+        },
     },
     500: {
         "description": "Internal Server Error",
-        "content": {"application/json": {"example": {"error": "Internal Error", "message": "Error inesperado"}}}
+        "content": {
+            "application/json": {
+                "example": {"error": "Internal Error", "message": "Error inesperado"}
+            }
+        },
     },
 }
 
+
 @app.exception_handler(StarletteHTTPException)
 async def http_exception_handler(request, exc):
+    safe_message = (
+        str(exc.detail)
+        if exc.status_code < 500
+        else (
+            "Dependencia no disponible."
+            if exc.status_code in {502, 503, 504}
+            else "Error interno del servicio."
+        )
+    )
     return JSONResponse(
         status_code=exc.status_code,
         headers=exc.headers,
-        content={"error": "Not Found" if exc.status_code == 404 else "HTTP Error", "message": str(exc.detail)},
+        content={
+            "error": "Not Found" if exc.status_code == 404 else "HTTP Error",
+            "message": safe_message,
+            "correlation_id": getattr(request.state, "correlation_id", None),
+        },
     )
+
 
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(request, exc):
     return JSONResponse(
         status_code=422,
-        content={"error": "Validation Error", "message": "Parámetros de entrada inválidos", "details": [{"loc": list(item["loc"]), "msg": item["msg"], "type": item["type"]} for item in exc.errors()]},
+        content={
+            "error": "Validation Error",
+            "message": "Parámetros de entrada inválidos",
+            "details": [
+                {
+                    "loc": list(item["loc"]),
+                    "msg": "Valor inválido.",
+                    "type": item["type"],
+                }
+                for item in exc.errors()
+            ],
+            "correlation_id": getattr(request.state, "correlation_id", None),
+        },
     )
+
 
 app.add_exception_handler(AuthException, auth_exception_handler)
 app.add_exception_handler(Exception, global_exception_handler)
 
+
+@app.exception_handler(LibraryError)
+async def library_exception_handler(request, exc):
+    return JSONResponse(
+        status_code=exc.status,
+        content={
+            "error": exc.code,
+            "message": str(exc),
+            "correlation_id": getattr(request.state, "correlation_id", None),
+        },
+    )
+
+
 app.include_router(auth_router)
 app.include_router(mfa_router)
 app.include_router(backprop_router)
+app.include_router(satellite_acquisition_router)
+app.include_router(library_router)
+app.include_router(pilot_reports_router)
+app.include_router(readiness_router)
 app.include_router(gateway_router)
 app.include_router(organizations_router)
 app.include_router(imports_router)
@@ -107,21 +173,36 @@ app.add_middleware(
     allow_origins=settings.cors_origins_list,
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allow_headers=["Authorization", "Content-Type", "Accept", "X-Idempotency-Key", "X-Correlation-ID"],
+    allow_headers=[
+        "Authorization",
+        "Content-Type",
+        "Accept",
+        "X-Idempotency-Key",
+        "X-Correlation-ID",
+    ],
+    expose_headers=["X-Correlation-ID", "X-Content-SHA256"],
 )
 app.add_middleware(HttpSecurityMiddleware)
+
 
 @app.get("/")
 def read_root():
     return {"message": f"API inicializada en ambiente: {settings.environment}"}
 
+
 @app.get("/api/v1/health", tags=["System"])
 def health_check():
     db_status = check_database_connection()
-    body = {"service": "AquaBloom Sur", "version": "v1", "revision": settings.app_revision,
-            "status": "ok" if db_status["status"] == "ok" else "degraded", "database": db_status}
-    return JSONResponse(status_code=200 if db_status["status"] == "ok" else 503, content=body)
-
+    body = {
+        "service": "AquaBloom Sur",
+        "version": "v1",
+        "revision": settings.app_revision,
+        "status": "ok" if db_status["status"] == "ok" else "degraded",
+        "database": db_status,
+    }
+    return JSONResponse(
+        status_code=200 if db_status["status"] == "ok" else 503, content=body
+    )
 
 
 @app.get(

@@ -21,4 +21,4 @@ RUN mkdir -p /app/data && chown 10001:10001 /app/data
 USER 10001:10001
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=120s CMD python -c "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health/live', timeout=3)"
-CMD ["sh", "-c", "python -m app.start && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --no-proxy-headers --limit-concurrency 32 --backlog 64 --timeout-keep-alive 5"]
+CMD ["sh", "-c", "python -m app.start && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --no-proxy-headers --no-access-log --limit-concurrency 32 --backlog 64 --timeout-keep-alive 5"]

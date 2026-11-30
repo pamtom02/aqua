@@ -106,12 +106,16 @@ class PostgresBackpropResults:
     def __init__(self, database):
         self.database = database
 
-    def estimates(self, lake_id):
+    def estimates(self, lake_id, *, include_satellite=False):
         with self.database.connection() as connection:
             lake = connection.execute("SELECT status FROM public.lakes WHERE id=%s", (str(lake_id),)).fetchone()
             if not lake or lake["status"] != "active":
                 return None
             rows = connection.execute("SELECT payload FROM scientific.backprop_estimates WHERE lake_id=%s ORDER BY id LIMIT 2000", (str(lake_id),)).fetchall()
-        return {"items": [r["payload"]["prediction"] for r in rows],
+            acquired = []
+            if include_satellite:
+                acquired = connection.execute("""SELECT prediction FROM satellite.acquisition_results
+                    WHERE lake_id=%s AND prediction IS NOT NULL ORDER BY acquired_at DESC,id LIMIT 500""", (str(lake_id),)).fetchall()
+        return {"items": [r["prediction"] for r in acquired] + [r["payload"]["prediction"] for r in rows],
                 "measurements": [r["payload"]["measurement"] for r in rows],
-                "model_status": "experimental", "scope": "historical_dataset_points"}
+                "model_status": "experimental", "scope": "historical_and_satellite_points" if acquired else "historical_dataset_points"}

@@ -96,7 +96,7 @@ with TestClient(app) as http:
     public=http.get("/openapi.json").json()
     assert public["servers"][0]["url"]=="/"
 with database.connection() as connection:
-    assert connection.execute("SELECT count(*) AS n FROM public.schema_migrations").fetchone()["n"]==5
+    assert connection.execute("SELECT count(*) AS n FROM public.schema_migrations").fetchone()["n"]==7
 try:
     database.table("lakes").insert({"name":"Test Lake","region":"x","geom":polygon}).execute()
 except APIError as exc:
@@ -127,7 +127,8 @@ with TestClient(app) as http:
     with database.connection() as connection:
         encrypted=connection.execute("SELECT encrypted_secret FROM public.user_mfa WHERE user_id=%s",(admin["id"],)).fetchone()["encrypted_secret"]
         assert authenticator.secret not in encrypted
-    confirmed=http.post("/auth/mfa/confirm",headers=setup_headers,json={"code":authenticator.now()})
+    enrollment_code=authenticator.now()
+    confirmed=http.post("/auth/mfa/confirm",headers=setup_headers,json={"code":enrollment_code})
     assert confirmed.status_code==200
     assert confirmed.json()["mfa_required"] is False
     assert len(confirmed.json()["recovery_codes"])==10
@@ -135,7 +136,7 @@ with TestClient(app) as http:
     assert http.get("/auth/me",headers=setup_headers).status_code==401
     assert http.get("/auth/me",headers=verified_headers).status_code==200
     assert http.post("/auth/login",json=credentials).status_code==401
-    assert http.post("/auth/login",json={**credentials,"second_factor":authenticator.now()}).status_code==401
+    assert http.post("/auth/login",json={**credentials,"second_factor":enrollment_code}).status_code==401
     counter=authenticator.timecode(datetime.now(UTC))+1
     next_code=authenticator.at(counter*authenticator.interval)
     def concurrent_login(_):
